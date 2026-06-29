@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Ndiaga Diop</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="../JS/script.js" defer></script>
+</head>
+<body>
+
+    <!-- Menu hamburger — EN DEHORS du conteneur et du header -->
+    <nav id="menu-nav" class="menu-nav no-print">
+        <a href="#apropos" data-cle="nav-apropos">À propos</a>
+        <a href="#experiences" data-cle="nav-experiences">Expériences</a>
+        <a href="#formations" data-cle="nav-formations">Formations</a>
+        <a href="#langues" data-cle="nav-langues">Langues</a>
+        <a href="#contact" data-cle="nav-contact">Contact</a>
+    </nav>
+
+    <!-- Boutons flottants -->
+    <div class="boutons-flottants no-print">
+        <button id="btn-theme" title="Changer le thème">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="btn-pdf" title="Télécharger en PDF" onclick="window.print()">
+            <i class="fa-solid fa-file-pdf"></i>
+        </button>
+        <button id="btn-langue" title="Switch to English">EN</button>
+    </div>
+
+    <div class="conteneur">
+
+        <!-- HEADER -->
+        <header>
+            <img src="../image/photo_profil.jpeg" alt="Photo de Ndiaga Diop" height="140" width="110">
+            <div class="header-info">
+                <h1 class="nom">Ndiaga Diop</h1>
+                <h2 id="titre-poste"></h2>
+            </div>
+            <div class="header-coordonnees">
+                <h2 data-cle="coordonnees">Coordonnées</h2>
+                <p><i class="fa-solid fa-phone"></i> 76 748 55 43</p>
+                <p id="email-ligne">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span id="email-texte">diopndiaga705@gmail.com</span>
+                    <button id="btn-copier-email" title="Copier l'email">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                    <span id="copie-confirme"></span>
+                </p>
+                <p><i class="fa-solid fa-location-dot"></i> Thies, Sénégal</p>
+            </div>
+            <!-- Bouton hamburger (mobile uniquement) -->
+            <button id="btn-hamburger" class="no-print" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </header>
+
+        <!-- BARRE DE NAVIGATION DESKTOP -->
+        <nav class="nav-desktop no-print">
+            <a href="#apropos" data-cle="nav-apropos">À propos</a>
+            <a href="#experiences" data-cle="nav-experiences">Mes projets</a>
+            <a href="#formations" data-cle="nav-formations">Formations</a>
+            <a href="#langues" data-cle="nav-langues">Langues</a>
+            <a href="#contact" data-cle="nav-contact">Contact</a>
+        </nav>
+
+        <!-- SIDEBAR -->
+        <div class="side-bare">
+            <h2 data-cle="competences">Compétences</h2>
+            <ul class="competences-liste">
+                <li class="competence-item">
+                    <div class="competence-label"><span>C</span><span class="niveau-txt">70%</span></div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="70"></div></div>
+                </li>
+                <li class="competence-item">
+                    <div class="competence-label"><span>Python</span><span class="niveau-txt">75%</span></div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="75"></div></div>
+                </li>
+                <li class="competence-item">
+                    <div class="competence-label"><span>JavaScript</span><span class="niveau-txt">30%</span></div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="30"></div></div>
+                </li>
+                <li class="competence-item">
+                    <div class="competence-label"><span>HTML</span><span class="niveau-txt">90%</span></div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="90"></div></div>
+                </li>
+                <li class="competence-item">
+                    <div class="competence-label"><span>CSS</span><span class="niveau-txt">85%</span></div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="85"></div></div>
+                </li>
+                <li class="competence-item">
+                    <div class="competence-label"><span data-cle="bdd">Base de données</span><span class="niveau-txt">80%</span></div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="80"></div></div>
+                </li>
+                <li class="competence-item">
+                    <div class="competence-label"><span data-cle="bureau">Bureautique</span><span class="niveau-txt">60%</span></div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="60"></div></div>
+                </li>
+            </ul>
+
+            <hr>
+            <h2 data-cle="qualites">Qualités</h2>
+            <p data-cle="q1">Polyvalent</p>
+            <p data-cle="q2">Dynamique</p>
+            <p data-cle="q3">Rigoureux</p>
+            <p data-cle="q4">Capacité de travail sous pression</p>
+            <hr>
+            <h2 id="langues" data-cle="langues">Langues</h2>
+            <div class="competences-liste">
+                <div class="competence-item">
+                    <div class="competence-label">
+                        <span data-cle="lang1">Français</span>
+                        <span class="niveau-txt">80%</span>
+                    </div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="80"></div></div>
+                </div>
+                <div class="competence-item">
+                    <div class="competence-label">
+                        <span data-cle="lang2">Anglais</span>
+                        <span class="niveau-txt">60%</span>
+                    </div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="60"></div></div>
+                </div>
+                <div class="competence-item">
+                    <div class="competence-label">
+                        <span data-cle="lang3">Wolof</span>
+                        <span class="niveau-txt">95%</span>
+                    </div>
+                    <div class="barre-fond"><div class="barre-remplissage" data-niveau="95"></div></div>
+                </div>
+            </div>
+            <hr>
+            <h2 data-cle="interets">Centres d'intérêt</h2>
+            <p data-cle="i1">Lecture</p>
+            <p data-cle="i2">Voyages</p>
+            <p data-cle="i3">Sport</p>
+        </div>
+
+        <!-- MAIN -->
+        <main>
+            <h3 id="apropos" data-cle="apropos">À propos de moi</h3>
+            <p data-cle="apropos-txt">Étudiant en deuxième année de licence en informatique, je suis passionné par le développement et les technologies. Je maîtrise plusieurs langages de programmation ainsi que les systèmes de gestion de bases de données relationnelles (SGBDR). Rigoureux et motivé, je cherche à mettre mes compétences en pratique et à continuer à évoluer dans le domaine du développement logiciel.</p>
+            <hr>
+            <h3 id="experiences" data-cle="experiences">Projets réalisés</h3>
+            <p>
+                <span data-cle="exp1-titre">Projet académique — Application de gestion de bibliothèque</span>
+                <span class="date" data-cle="date1">Mars 2026 – Avril 2026</span><br>
+                <span data-cle="exp1-desc">Conception et développement d'une application de gestion de bibliothèque avec une base de données MySQL. Modélisation des données et création des requêtes SQL.</span>
+            </p>
+
+            <p>
+                <span data-cle="exp2-titre">Projet personnel — Site web portfolio</span>
+                <span class="date" data-cle="date2">Juin 2024</span><br>
+                <span data-cle="exp2-desc">Création d'un site web personnel présentant mes projets et compétences en utilisant HTML, CSS et JavaScript.</span>
+            </p>
+            <p>
+                <span data-cle="exp3-titre">SIMBA - Système de gestion des activités</span>
+                <span class="date" data-cle="date3">Mai 2026</span><br>
+                <span data-cle="exp3-desc">Conception et développement d'une application de gestion des activités(SIMBA - Système d'Information pour le Monitoring et les Bilans des Activités) avec certains camarades de classes avec des outils comme(HTML, CSS, JS, python, ngrok…) au cours de notre projet (RAMA).</span>
+            </p>
+            <hr>
+            <h3 id="formations" data-cle="formations">Formations</h3>
+            <ol class="liste-formations">
+                <li data-cle="formation1">BFEM en 2021 au college Saint-Pierre de Louga</li>
+                <li data-cle="formation2">Baccalauréat scientifique en 2024 au Lycée Malick Sall de Louga</li>
+                <li data-cle="formation3">Licence Informatique en 2026 à l'UIDT (En cours)</li>
+            </ol>
+        </main>
+
+        <!-- FORMULAIRE DE CONTACT -->
+        <section id="contact" class="contact-form no-print">
+            <h3 data-cle="contact-titre">Contactez-moi</h3>
+            <form action="https://formspree.io/f/xpqglrba" method="post" id="formulaire-contact" novalidate>
+                <div class="champ">
+                    <label for="nom-contact" data-cle="contact-nom">Nom</label>
+                    <input type="text" id="nom-contact" name="nom" placeholder="Votre nom">
+                    <span class="erreur" id="erreur-nom"></span>
+                </div>
+                <div class="champ">
+                    <label for="email-contact" data-cle="contact-email">Email</label>
+                    <input type="email" id="email-contact" name="email" placeholder="diopxxx@gmail.com">
+                    <span class="erreur" id="erreur-email"></span>
+                </div>
+                <div class="champ">
+                    <label for="message-contact" data-cle="contact-message">Message</label>
+                    <textarea id="message-contact" name="message" rows="4" placeholder="Votre message"></textarea>
+                    <span class="erreur" id="erreur-message"></span>
+                </div>
+                <button type="submit" id="btn-envoyer" data-cle="contact-btn">Envoyer</button>
+                <p id="succes-msg" class="succes-msg"></p>
+            </form>
+        </section>
+
+        <button id="btn-retour-haut" title="Retour en haut">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+
+        <!-- FOOTER -->
+        <footer>
+            <p data-cle="mention" class="mention-legale">&copy; 2026 Ndiaga Diop — Tous droits réservés</p>
+            <div class="reseau">
+                <a href="https://www.linkedin.com/in/ndiaga-diop-95a696384?" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/diopndiaga" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-square-github"></i>
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

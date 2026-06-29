@@ -1,0 +1,839 @@
+.conteneur {
+    display: grid;
+    grid-template-areas:
+        "header  header  header"
+        "nav     nav     nav"
+        "sidebar main    main"
+        "contact contact contact"
+        "footer  footer  footer";
+    grid-template-rows: auto auto 1fr auto auto;
+    min-height: 100vh;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+
+}
+header        { grid-area: header;  background-color: #3498db; padding: 20px; }
+.side-bare    { grid-area: sidebar; background-color: #2c3e50; padding: 20px; color: white; }
+main          { grid-area: main;    background-color: #ecf0f1; padding: 20px; }
+footer        { grid-area: footer;  background-color: #34495e; padding: 15px; color: white; }
+
+
+header{
+    display: flex;
+    align-items: center;  /* centrer verticalement */
+    gap: 30px;
+    background-color: #2c3e50;  /* même couleur que sidebar */
+    padding: 30px;
+    color: white;
+
+}
+
+header img {
+    border-radius: 50%;   /* photo ronde */
+    border: 3px solid white;
+}
+header h1 {
+    font-size: 32px;
+}
+header h2 {
+    font-size: 16px;
+    font-weight: normal;
+    color: #bdc3c7;
+}
+.side-bare {
+    grid-area: sidebar;
+    background-color: #34495e;
+    padding: 25px;
+    color: white;
+}
+
+.side-bare h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #3498db;
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+.side-bare p {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.side-bare hr {
+    border: none;
+    border-top: 1px solid #4a6278;
+    margin: 15px 0;
+}
+main {
+    background-color: #f8f9fa;
+    padding: 30px;
+}
+
+main h3 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2c3e50;
+    border-left: 4px solid #3498db;  /* barre bleue à gauche */
+    padding-left: 10px;
+    margin-bottom: 12px;
+    margin-top: 20px;
+}
+
+main p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+main hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+.date {
+    font-size: 15px;
+    color: #3498db;
+    font-style: italic;
+}
+
+
+/* BOUTONS FLOTTANTS (theme + PDF) */
+.boutons-flottants {
+    position: fixed;
+    bottom: 20px;  
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+.boutons-flottants button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.boutons-flottants button:hover {
+    background-color: #2980b9;
+    transform: scale(1.1);
+}
+
+
+/* BARRES DE PROGRESSION  */
+.competences-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.competence-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.competence-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: white;
+}
+
+.niveau-txt {
+    color: #3498db;
+    font-size: 12px;
+}
+
+.barre-fond {
+    background-color: #4a6278;
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+}
+
+.barre-remplissage {
+    height: 100%;
+    background-color: #3498db;
+    border-radius: 4px;
+    width: 0%;                          /* commence à 0, JS anime vers data-niveau */
+    transition: width 0.9s ease-in-out;
+}
+
+
+
+
+/* IMPRESSION PDF (@media print) */
+@media print {
+    /* Cacher les boutons flottants */
+    .no-print {
+        display: none !important;
+    }
+
+    /* Supprimer les marges de la page */
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Forcer la grille à s'afficher correctement */
+    .conteneur {
+        min-height: unset;
+        display: grid;
+        grid-template-areas:
+            "header  header  header"
+            "sidebar main    main";
+        grid-template-rows: auto 1fr;
+    }
+
+    /* Éviter les coupures de page au milieu d'un paragraphe */
+    p, h3 {
+        page-break-inside: avoid;
+    }
+
+    /* Forcer les couleurs (certains navigateurs ignorent les backgrounds) */
+    header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .side-bare {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .barre-remplissage {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    footer { display: none; }
+    #btn-retour-haut { display: none; }
+    .nav-desktop { display: none; }
+
+}
+
+
+/* BOUTON LANGUE */
+#btn-langue {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* BOUTON COPIER EMAIL */
+#email-ligne {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#btn-copier-email {
+    background: transparent;
+    border: 1px solid #3498db;
+    color: #3498db;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#btn-copier-email:hover {
+    background-color: #3498db;
+    color: white;
+}
+
+#copie-confirme {
+    font-size: 12px;
+    color: #2ecc71;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#copie-confirme.visible {
+    opacity: 1;
+}
+
+
+/* TYPING EFFECT — curseur clignotant */
+#titre-poste::after {
+    content: '|';
+    animation: clignoter 0.8s step-end infinite;
+    color: #3498db;
+    margin-left: 2px;
+}
+
+@keyframes clignoter {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+.header-coordonnees {
+    margin-left: auto;
+    text-align: right;
+    font-size: 13px;
+    line-height: 2;
+    color: #bdc3c7;
+}
+
+.header-coordonnees i {
+    color: #3498db;
+    margin-right: 6px;
+}
+
+.header-coordonnees h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #3498db;
+    margin-bottom: 8px;
+}
+
+/* FORMULAIRE DE CONTACT */
+.contact-form {
+    grid-area: contact;
+    background-color: #f0f4f8;
+    padding: 40px;
+    border-top: 3px solid #3498db;
+}
+
+.contact-form h3 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2c3e50;
+    border-left: 4px solid #3498db;
+    padding-left: 10px;
+    margin-bottom: 24px;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 16px;
+    max-width: 600px;
+}
+
+.champ label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.champ input,
+.champ textarea {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.champ input:focus,
+.champ textarea:focus {
+    border-color: #3498db;
+}
+
+.champ input.invalide,
+.champ textarea.invalide {
+    border-color: #e74c3c;
+}
+
+.erreur {
+    font-size: 12px;
+    color: #e74c3c;
+    min-height: 16px;
+}
+
+#btn-envoyer {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#btn-envoyer:hover {
+    background-color: #2980b9;
+    transform: scale(1.03);
+}
+
+.succes-msg {
+    margin-top: 12px;
+    color: #2ecc71;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+
+/* FOOTER */
+
+footer {
+    grid-area: footer;
+    background-color: #2c3e50;
+    padding: 20px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    border-top: 3px solid #3498db;
+    position: relative;
+}
+
+.mention-legale {
+    color: #7f8c8d;
+    font-size: 12px;
+    justify-self: start;  /* ← colle à gauche */
+}
+
+.reseau {
+    display: flex;
+    gap: 20px;
+    justify-self: center;  /* reste au centre*/
+}
+
+
+.reseau a {
+    color: #bdc3c7;
+    font-size: 26px;
+    transition: color 0.2s, transform 0.2s;
+    text-decoration: none;
+}
+
+.reseau a:hover {
+    color: #3498db;
+    transform: scale(1.2);
+}
+
+
+
+/* Impression */
+
+
+/* BOUTON RETOUR EN HAUT */
+#btn-retour-haut {
+    position: fixed;
+    bottom: 30px;
+    left: 20px;  /*  gauche au lieu de droite */
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: background-color 0.2s, transform 0.2s, opacity 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#btn-retour-haut.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#btn-retour-haut:hover {
+    background-color: #2980b9;
+    transform: scale(1.1);
+}
+
+/* MENU HAMBURGER */
+#btn-hamburger {
+    display: none;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-size: 20px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: auto;
+    transition: background-color 0.2s;
+    position: relative;
+    z-index: 10000; /* au-dessus du menu */
+}
+
+
+
+#btn-hamburger:hover {
+    background-color: rgba(255,255,255,0.15);
+}
+
+.menu-nav {
+    display: none; /* caché sur desktop */
+}
+
+/* VERSION MOBILE */
+@media (max-width: 768px) {
+
+    /* Afficher le bouton hamburger */
+    #btn-hamburger {
+        display: block;
+    }
+
+    /* Header en colonne sur mobile */
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        position: relative;
+    }
+
+    /* Coordonnées cachées sur mobile */
+    .header-coordonnees {
+        display: none;
+    }
+
+    /* Menu déroulant */
+    .menu-nav {
+    display: none;
+    flex-direction: column;
+    background-color: #2c3e50;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    padding-top: 80px;
+    overflow-y: auto;
+    }
+
+    .menu-nav.ouvert {
+        display: flex;
+    }
+
+    .menu-nav a {
+        color: white;
+        text-decoration: none;
+        padding: 14px 20px;
+        font-size: 14px;
+        border-bottom: 1px solid #4a6278;
+        transition: background-color 0.2s;
+    }
+
+    .menu-nav a:hover {
+        background-color: #3498db;
+    }
+
+    /* Grid en colonne sur mobile */
+    .conteneur {
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "contact"
+            "footer";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+}
+
+
+   /* RESPONSIVE MOBILE (max-width: 768px) */
+
+@media (max-width: 768px) {
+
+    /* GRID : une seule colonne */
+    .conteneur {
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "contact"
+            "footer";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    /* HEADER : empiler en colonne */
+    header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        gap: 15px;
+        position: relative;
+    }
+
+    header img {
+        width: 90px;
+        height: 90px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    header h2 {
+        font-size: 13px;
+    }
+
+    /* Coordonnées cachées sur mobile (dans le menu hamburger) */
+    .header-coordonnees {
+        display: none;
+    }
+
+    /* SIDEBAR : padding réduit */
+    .side-bare {
+        padding: 20px;
+    }
+
+    /* BARRES DE COMPÉTENCES : plus larges */
+    .barre-fond {
+        height: 8px;
+    }
+
+    /* MAIN : padding réduit */
+    main {
+        padding: 20px;
+    }
+
+    main h3 {
+        font-size: 13px;
+    }
+
+    main p {
+        font-size: 13px;
+    }
+
+    /* FORMULAIRE : pleine largeur */
+    .contact-form {
+        padding: 20px;
+    }
+
+    .champ {
+        max-width: 100%;
+    }
+
+    .champ input,
+    .champ textarea {
+        font-size: 16px; /* évite le zoom automatique sur iOS */
+    }
+
+    #btn-envoyer {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    /* BOUTONS FLOTTANTS : plus petits */
+    .boutons-flottants {
+        top: 10px;
+        right: 10px;
+        gap: 8px;
+    }
+
+    .boutons-flottants button {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    /* BOUTON RETOUR EN HAUT */
+    #btn-retour-haut {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+        bottom: 20px;
+        left: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+        padding: 15px;
+        
+    }
+
+    .reseau a {
+        font-size: 28px; /* plus grand pour le tactile */
+    }
+}
+
+
+   /* TRÈS PETITS ÉCRANS (max-width: 480px) */
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    header img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .side-bare h2,
+    main h3 {
+        font-size: 12px;
+    }
+
+    .competence-label {
+        font-size: 12px;
+    }
+
+    .date {
+        display: block;
+        margin-top: 4px;
+    }
+}
+
+/* BARRE DE NAVIGATION DESKTOP */
+.nav-desktop {
+    grid-area: nav;
+    background-color: #1a252f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-desktop a {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 14px 16px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-desktop a:hover {
+    color: white;
+    border-bottom: 3px solid #3498db;
+}
+
+
+
+/* Cacher sur mobile (le hamburger prend le relais) */
+@media (max-width: 768px) {
+    .nav-desktop {
+        display: none;
+    }
+}
+
+.competences-liste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.liste-formations {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.liste-formations li {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    padding-left: 6px;
+}
+
+.liste-formations li::marker {
+    color: #3498db;
+    font-weight: bold;
+}
+
+
+/* MODE SOMBRE */
+body.mode-sombre {
+    background-color: #1a252f;
+}
+body.mode-sombre header {
+    background-color: #1a252f;
+}
+body.mode-sombre .side-bare {
+    background-color: #1e2f3d;
+}
+body.mode-sombre .nav-desktop {
+    background-color: #111c24;
+}
+body.mode-sombre main {
+    background-color: #1e2f3d;
+}
+body.mode-sombre main h3 {
+    color: #ecf0f1;
+}
+body.mode-sombre main p,
+body.mode-sombre main li {
+    color: #bdc3c7;
+}
+body.mode-sombre main hr {
+    border-top-color: #2c3e50;
+}
+body.mode-sombre .liste-formations li {
+    color: #bdc3c7;
+}
+body.mode-sombre .contact-form {
+    background-color: #1e2f3d;
+}
+body.mode-sombre .contact-form h3 {
+    color: #ecf0f1;
+}
+body.mode-sombre .champ label {
+    color: #bdc3c7;
+}
+body.mode-sombre .champ input,
+body.mode-sombre .champ textarea {
+    background-color: #2c3e50;
+    border-color: #4a6278;
+    color: #ecf0f1;
+}
+body.mode-sombre .champ input::placeholder,
+body.mode-sombre .champ textarea::placeholder {
+    color: #7f8c8d;
+}
+body.mode-sombre .champ input:focus,
+body.mode-sombre .champ textarea:focus {
+    border-color: #3498db;
+}
+
+body.mode-sombre .date {
+    color: #5dade2;
+}
+body.mode-sombre footer {
+    background-color: #111c24;
+}
+#titre-poste.typing-done::after {
+    display: none; /*cache le curseur quand l'écriture est terminée */
+}
